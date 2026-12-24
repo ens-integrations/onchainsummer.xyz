@@ -17,6 +17,7 @@ import {
 import { configureChains, createConfig, mainnet, WagmiConfig } from 'wagmi'
 import { publicProvider } from 'wagmi/providers/public'
 import { l1, l2 } from '@/config/chain'
+import { withEnsClient } from '@/utils/ensClient'
 import { DesiredNetworkContextProvider } from '@/components/DesiredNetworkContext/DesiredNetworkContext'
 import { ReservoirKitProvider, lightTheme } from '@reservoir0x/reservoir-kit-ui'
 
@@ -45,7 +46,7 @@ const connectors = connectorsForWallets([
 const wagmiConfig = createConfig({
   autoConnect: true,
   connectors,
-  publicClient,
+  publicClient: (config) => withEnsClient(publicClient(config)),
 })
 
 const Disclaimer: DisclaimerComponent = ({ Text, Link }) => (

@@ -3,8 +3,9 @@ import { schedule } from '@/config/schedule'
 import { NextResponse } from 'next/server'
 import { MintType } from '@/components/MintDialog/types'
 import { getArweaveById } from '@/utils/getArweaveById'
+import { ensClient } from '@/utils/ensClient'
 import { createPublicClient, http } from 'viem'
-import { mainnet, base } from 'viem/chains'
+import { base } from 'viem/chains'
 
 const bearer_token = process.env.TWITTER_BEARER_TOKEN
 
@@ -15,10 +16,6 @@ export async function GET(
   if (request.headers.get('x-api-key') !== process.env.OCS_API_KEY)
     return NextResponse.json({}, { status: 401 })
   try {
-    const mainnetClient = createPublicClient({
-      chain: mainnet,
-      transport: http(),
-    })
     const baseClient = createPublicClient({
       chain: base,
       transport: http(),
@@ -210,7 +207,7 @@ export async function GET(
     const ensLogs = await Promise.all(
       _.map(creators, async (creator) => {
         try {
-          const name = await mainnetClient.getEnsName({
+          const name = await ensClient.getEnsName({
             address: creator as any,
           })
           return name
